@@ -1,0 +1,90 @@
+{
+  "title": "What HTTPS does for your password",
+  "answer": "HTTPS encrypts your password between your browser and the site and proves which domain you reached. It does nothing about fake sites, an infected device, or what the site does with the password.",
+  "blocks": [
+    {
+      "type": "flow",
+      "title": "How the password travels",
+      "items": [
+        {
+          "label": "Browser connects",
+          "detail": "It asks the site to start a TLS session."
+        },
+        {
+          "label": "Server shows a certificate",
+          "detail": "The certificate names the domain and is signed by a certificate authority."
+        },
+        {
+          "label": "Browser checks it",
+          "detail": "The signature must chain to an authority your browser or OS already trusts, and the name must match the address bar."
+        },
+        {
+          "label": "Both sides agree on keys",
+          "detail": "A key exchange produces fresh session keys that never cross the network. The certificate only proves identity."
+        },
+        {
+          "label": "Password goes out encrypted",
+          "detail": "Anyone on the path sees scrambled bytes, and any change to them breaks the connection."
+        },
+        {
+          "label": "Server decrypts it",
+          "detail": "The site reads your password in plain text. HTTPS stops here."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "title": "What you get",
+      "items": [
+        {
+          "label": "Nobody on the path can read it",
+          "detail": "The Wi-Fi owner, your ISP and every router in between see ciphertext."
+        },
+        {
+          "label": "Nobody can change it unnoticed",
+          "detail": "Altered or injected traffic fails an integrity check and the browser drops it."
+        },
+        {
+          "label": "You reached the real domain",
+          "detail": "The server proved it controls the domain in the address bar. That says nothing about whether the domain is honest."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "title": "What it does not cover",
+      "items": [
+        {
+          "label": "Phishing",
+          "detail": "A fake site like `paypa1.com` gets a valid certificate and a padlock for free. The padlock means encrypted, not trustworthy."
+        },
+        {
+          "label": "Your own device",
+          "detail": "Malware, keyloggers and rogue browser extensions read the password before the browser encrypts it."
+        },
+        {
+          "label": "The site itself",
+          "detail": "The server sees your plain password. If it stores it badly, logs it or gets breached, HTTPS changes nothing."
+        },
+        {
+          "label": "A weak or reused password",
+          "detail": "Attackers who guess it, or replay it from another site's breach, log in over HTTPS like you do."
+        },
+        {
+          "label": "Which site you visit",
+          "detail": "The network still sees the domain, your IP, and the timing and size of traffic. It cannot see the page path or the form contents."
+        },
+        {
+          "label": "Interception you trusted",
+          "detail": "A work or school proxy whose root certificate sits on your device can read everything. So can an attacker if you click through a certificate warning."
+        }
+      ]
+    },
+    {
+      "type": "note",
+      "tone": "good",
+      "title": "Closing the gaps",
+      "text": "Use a password manager with a unique password per site. Its autofill refuses to fill on the wrong domain, which beats phishing better than your eyes do. Add a passkey or 2FA so a stolen password alone is not enough."
+    }
+  ]
+}
